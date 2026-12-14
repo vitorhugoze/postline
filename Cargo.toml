@@ -1,0 +1,18 @@
+[package]
+name = "postline"
+version = "0.1.0"
+edition = "2021"
+description = "An original, dependency-free messaging system with topics, partitions, consumer groups and durable append-only logs"
+license = "MIT"
+
+[lib]
+name = "postline"
+path = "src/lib.rs"
+
+[[bin]]
+name = "postline"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+debug = false

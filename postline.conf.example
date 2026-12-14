@@ -1,0 +1,61 @@
+# postline example configuration.
+# Copy to postline.conf and adjust. Every key is optional;
+# the values below are the built-in defaults.
+
+# Listen address for client connections.
+bind_addr = 127.0.0.1:7373
+
+# Directory holding topics, segments and committed offsets.
+data_dir = postline-data
+
+# Partitions for topics created without an explicit count.
+default_partitions = 4
+
+# Largest partition count a topic may request.
+max_partitions = 256
+
+# Roll a segment file once it grows past this size.
+segment_max_bytes = 64MiB
+
+# Reject messages larger than this.
+max_message_bytes = 1MiB
+
+# Simultaneous client connections.
+max_connections = 256
+
+# Delete segments whose newest record is older than this.
+# Use -1 to keep data forever.
+retention_ms = 7d
+
+# Per-partition byte budget for retention. 0 means unlimited.
+retention_bytes = 0
+
+# How often the maintenance loop runs retention.
+retention_check_ms = 60s
+
+# Sync the segment file after this many appends.
+# 1 is safest, 0 syncs only on segment roll and shutdown.
+fsync_every_records = 1
+
+# Idle connection timeout.
+request_timeout_ms = 30s
+
+# Suffix for dead-letter topic names.
+dead_letter_suffix = .dead
+
+# Delivery attempts before a record is dead-lettered.
+max_delivery_attempts = 5
+
+# First redelivery delay; doubles on each attempt up to the cap.
+redelivery_base_delay_ms = 1000
+redelivery_max_delay_ms = 60s
+
+# Evict consumer group members silent for longer than this.
+group_session_timeout_ms = 30s
+
+# Fetch response caps.
+fetch_max_records = 500
+fetch_max_bytes = 4MiB
+
+# error, warn, info, debug, or trace.
+log_level = info
